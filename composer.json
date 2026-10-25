@@ -2,6 +2,7 @@
     "name": "zid-devkit/sdk",
     "description": "Unofficial PHP SDK for the Zid (zid.sa) Merchant and Storefront APIs — Unofficial — generated from docs.zid.sa by Zid DevKit; not affiliated with or endorsed by Zid.",
     "type": "library",
+    "license": "MIT",
     "keywords": [
         "zid",
         "zid.sa",
