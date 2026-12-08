@@ -21,6 +21,7 @@ final class App extends Resource
 {
     private const EP = [
         'subscription' => ['name' => 'Subscription Details', 'method' => 'GET', 'path' => '/v1/market/app/subscription', 'in' => 'query'],
+        'addonPurchases' => ['name' => 'List Add-on Purchases', 'method' => 'GET', 'path' => '/v1/managers/market/addons/purchases', 'in' => 'query'],
         'updateUsageCharges' => ['name' => 'Update Usage-Based Charges', 'method' => 'POST', 'path' => '/v1/managers/market/apps/plans/subscription-charge', 'in' => 'body', 'ct' => 'json'],
         'registerEmbeddedToken' => ['name' => 'Register Embedded Apps Token', 'method' => 'POST', 'path' => '/v1/managers/embedded-apps-token', 'in' => 'body', 'ct' => 'json'],
         'deleteEmbeddedToken' => ['name' => 'Delete Embedded Apps Token', 'method' => 'DELETE', 'path' => '/v1/managers/embedded-apps-token', 'in' => 'query'],
@@ -44,6 +45,46 @@ final class App extends Resource
     public function subscription(array $params = [], array $options = []): mixed
     {
         return $this->call(self::EP['subscription'], [], $params, $options);
+    }
+
+    /**
+     * List Add-on Purchases
+     *
+     * GET /v1/managers/market/addons/purchases
+     * Scopes: Subscription.read
+     * Docs: https://docs.zid.sa/add-on-purchases-46829438e0.md
+     * Doc notes: Token carries scope as third_subscription_read. Use it to recover from missed app.market.addon.*
+     * events and to check what a store bought before unlocking a feature. 422 invalid query, 429 honour Retry-After.
+     *
+     * Query params:
+     *   - addon_id (string) — Add-on UUID
+     *   - type (string) one of: one_time|monthly — Add-on type
+     *   - status (string) one of: active|cancelled|expired|refunded — Purchase status
+     *   - page (integer) — Default 1
+     *   - per_page (integer) — Default 20, max 100
+     *
+     * @param array<string, mixed> $params Request fields (see above)
+     * @param array<string, mixed> $options headers, query, body, language, currency, timeout, content_type
+     * @return mixed Decoded JSON (array), raw string, or null for an empty response
+     * @throws \ZidDevkit\Sdk\Exception\ZidException on HTTP errors
+     */
+    public function addonPurchases(array $params = [], array $options = []): mixed
+    {
+        return $this->call(self::EP['addonPurchases'], [], $params, $options);
+    }
+
+    /**
+     * Iterate every item of addonPurchases() across all pages (lazy).
+     * GET /v1/managers/market/addons/purchases
+     * Pagination: items=addon_purchases, size_param=per_page
+     *
+     * @param array<string, mixed> $params first-page params (filters, page size)
+     * @param array<string, mixed> $options
+     * @return \Generator<int, mixed>
+     */
+    public function addonPurchasesAll(array $params = [], array $options = []): \Generator
+    {
+        return $this->iterate(fn (array $p): mixed => $this->addonPurchases($p, $options), $params, ['items' => 'addon_purchases', 'size_param' => 'per_page']);
     }
 
     /**

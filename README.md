@@ -6,8 +6,8 @@
 > Generated file — do not edit. Regenerate with `python3 skills/zid-dev/scripts/gen_sdk.py`.
 
 PHP 8.1+, `ext-curl` + `ext-json`, **zero Composer dependencies**, PSR-4 (`ZidDevkit\Sdk\`), injectable transport.
-Version 0.1.0 · 257 merchant methods + 72 storefront methods ·
-39 lazy `*All()` pagination iterators · source: `skills/zid-dev/references/endpoints/endpoints.json` (343 documented endpoints, extracted ['blogs.json', 'customers_wallets_loyalty.json', 'marketing_store.json', 'orders_fulfillment.json', 'products_core.json', 'products_extra.json', 'storefront_auth_catalog.json', 'storefront_checkout_account.json', 'webhooks_apps_payments.json']).
+Version 0.1.0 · 258 merchant methods + 72 storefront methods ·
+40 lazy `*All()` pagination iterators · source: `skills/zid-dev/references/endpoints/endpoints.json` (344 documented endpoints, extracted ['blogs.json', 'customers_wallets_loyalty.json', 'marketing_store.json', 'orders_fulfillment.json', 'products_core.json', 'products_extra.json', 'storefront_auth_catalog.json', 'storefront_checkout_account.json', 'webhooks_apps_payments.json']).
 
 ## Install
 
@@ -245,12 +245,12 @@ A body on GET/DELETE is a doc bug (or a Laravel-style form), so these fields are
 
 ## Resources
 
-- **Zid (merchant):** `account` (8), `orders` (13), `reverseOrders` (9), `abandonedCarts` (4), `products` (14), `variants` (1), `customFields` (6), `images` (4), `stock` (5), `attributes` (9), `categories` (14), `vouchers` (7), `downloadables` (8), `brands` (2), `badges` (1), `reviews` (2), `questions` (10), `notifications` (7), `inventories` (5), `shipping` (1), `countries` (3), `customers` (10), `customerTags` (4), `customerTickets` (2), `wallets` (16), `loyalty` (15), `coupons` (13), `bundleOffers` (6), `store` (6), `settings` (5), `webhooks` (7), `app` (4), `blogs` (36)
+- **Zid (merchant):** `account` (8), `orders` (13), `reverseOrders` (9), `abandonedCarts` (4), `products` (14), `variants` (1), `customFields` (6), `images` (4), `stock` (5), `attributes` (9), `categories` (14), `vouchers` (7), `downloadables` (8), `brands` (2), `badges` (1), `reviews` (2), `questions` (10), `notifications` (7), `inventories` (5), `shipping` (1), `countries` (3), `customers` (10), `customerTags` (4), `customerTickets` (2), `wallets` (16), `loyalty` (15), `coupons` (13), `bundleOffers` (6), `store` (6), `settings` (5), `webhooks` (7), `app` (5), `blogs` (36)
 - **ZidStorefront:** `auth` (10), `products` (8), `reviews` (5), `questions` (2), `categories` (1), `countries` (2), `cart` (20), `account` (15), `blogs` (6), `store` (3)
 
 ## All methods
 
-### Zid (257 endpoints)
+### Zid (258 endpoints)
 
 | Call | HTTP | Path | Endpoint (docs) |
 |---|---|---|---|
@@ -472,6 +472,7 @@ A body on GET/DELETE is a doc bug (or a Laravel-style form), so these fields are
 | `$zid->webhooks->listBroken()` | GET | `/v1/managers/webhooks/broken` | [Broken Webhooks](https://docs.zid.sa/broken-webhooks-37378513e0.md) |
 | `$zid->webhooks->recoverBroken()` | POST | `/v1/managers/webhooks/broken/recover` | [Recover Broken Webhooks](https://docs.zid.sa/recover-broken-webhooks-37378520e0.md) |
 | `$zid->app->subscription()` | GET | `/v1/market/app/subscription` | [Subscription Details](https://docs.zid.sa/app-subscription-details.md) |
+| `$zid->app->addonPurchases()` · `addonPurchasesAll()` | GET | `/v1/managers/market/addons/purchases` | [List Add-on Purchases](https://docs.zid.sa/add-on-purchases-46829438e0.md) |
 | `$zid->app->updateUsageCharges()` | POST | `/v1/managers/market/apps/plans/subscription-charge` | [Update Usage-Based Charges](https://docs.zid.sa/update-usage-based-charges-13896680e0.md) |
 | `$zid->app->registerEmbeddedToken()` | POST | `/v1/managers/embedded-apps-token` | [Register Embedded Apps Token](https://docs.zid.sa/embedded-apps-2168216m0.md) |
 | `$zid->app->deleteEmbeddedToken()` | DELETE | `/v1/managers/embedded-apps-token` | [Delete Embedded Apps Token](https://docs.zid.sa/embedded-apps-2168216m0.md) |
