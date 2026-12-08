@@ -78,7 +78,9 @@ final class Products extends Resource
      * Headers: needs Store-Id (configure the store id); sends Role: Manager + Access-Token.
      * Doc notes: Accept-Language enum ar/en/all-languages, default en. For full sync use extended=true with
      * ordering=created_at. No base URL in spec; sample next link uses http://api.zid.sa. Access-Token marked
-     * required but described as optional.
+     * required but described as optional. Dates are ISO 8601 UTC with Z (2026-12-07T21:12:07.460890Z).
+     * ordering=-updated_at works although the documented enum does not list it (observed Dec 2026 on a dev store):
+     * newest changes come …
      *
      * Query params:
      *   - page (integer); default 1 — Page number

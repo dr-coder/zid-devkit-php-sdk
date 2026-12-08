@@ -39,7 +39,8 @@ final class Customers extends Resource
      * Scopes: third_customers_read
      * Docs: https://docs.zid.sa/list-of-customers.md
      * Doc notes: Using after excludes page/order_by/sort_by. next_cursor typed integer while after is string.
-     * 401/500 errors.
+     * 401/500 errors. Date fields were reported in both formats on one store ('YYYY-MM-DD HH:MM:SS' and ISO 8601
+     * with Z, Dec 2026): parse both and treat the zone-less one as UTC.
      *
      * Query params:
      *   - after (string) — Cursor from next_cursor; omit page when used

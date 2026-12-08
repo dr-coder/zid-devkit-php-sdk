@@ -251,7 +251,8 @@ final class Orders extends Resource
      * Docs: https://docs.zid.sa/view-order-12479054e0.md
      * Doc notes: Accept-Language enum en|ar default en. Marketplace orders mask customer name/email/phone;
      * customer.phone may be null. No waybill_url key in schema; no customer-level language. Convert totals using
-     * currency block.
+     * currency block. Dates come as 'YYYY-MM-DD HH:MM:SS' with no zone and are UTC (observed Dec 2026), unlike
+     * products, which use ISO 8601 with Z.
      *
      * Query params:
      *   - source (array) — Comma-separated (e.g. pos,md); filters previous_order/next_order
@@ -275,6 +276,8 @@ final class Orders extends Resource
      * Docs: https://docs.zid.sa/list-of-orders.md
      * Doc notes: Base URL not stated on page. Products only with payload_type=default. order_status enum uses
      * 'canceled' vs 'cancelled' in Change Order Status. No explicit pagination keys. Marketplace orders masked.
+     * Dates (created_at, updated_at) come as 'YYYY-MM-DD HH:MM:SS' with no zone and are UTC (observed Dec 2026 on a
+     * dev store: 15:43:47 in the API was 18:43 Riyadh time on the invoice) — convert before showing or comparing.
      *
      * Query params:
      *   - payload_type (string) one of: simple|tiny|pos|print|print_summary|default; default simple — Response
